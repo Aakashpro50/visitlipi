@@ -1,0 +1,1 @@
+{"name":"visitlipi","version":"0.2.0","private":true,"type":"module","description":"Offline patient visit organizer research prototype","scripts":{"build":"node build.mjs","test":"node --test core.test.mjs ui.test.mjs"},"license":"MIT","engines":{"node":">=22"}}

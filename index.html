@@ -1,0 +1,248 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Private, offline doctor-visit notebook. Collect questions, medications as written, symptoms, reports and follow-up notes without diagnosis.">
+<title>VisitLipi • Patient-owned appointment organiser</title>
+<style>
+:root{color-scheme:light;--paper:#f4f8f4;--white:#fffefa;--ink:#20332f;--muted:#50675f;--line:#d1e0d7;--teal:#14695a;--teal-dark:#0c594b;--sage:#e0efe4;--amber:#885b25;--warn:#8b3030;--radius:17px}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}header,main,footer{max-width:1200px;margin:auto;padding:0 22px}header{padding-top:26px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font-weight:850;letter-spacing:.05em;color:var(--teal);font-size:1.05rem}.pill{background:var(--sage);border:1px solid var(--line);padding:6px 11px;border-radius:99px;color:var(--teal-dark);font-size:.79rem}.hero{padding:35px 0 19px;max-width:800px}h1{font-size:clamp(2rem,5.2vw,3.7rem);letter-spacing:-.055em;line-height:1.04;margin:8px 0 12px}h2{font-size:1.16rem;margin:0 0 7px}h3{font-size:1.03rem;margin:0}p{margin:6px 0}.muted{color:var(--muted)}.small{font-size:.85rem}.eyebrow{color:var(--teal);letter-spacing:.11em;text-transform:uppercase;font-size:.76rem;font-weight:800}.emergency{padding:10px 14px;border:1px solid #e4c5a7;background:#fff2e1;border-radius:12px;color:#6f481c;font-size:.84rem;margin-bottom:17px}.panel,.metric{border:1px solid var(--line);background:var(--white);border-radius:var(--radius);padding:18px;min-width:0}.grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:16px}.row,.actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row{justify-content:space-between}.section{margin-bottom:16px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.metric{padding:12px}.metric strong{display:block;font-size:1.5rem;color:var(--teal);font-variant-numeric:tabular-nums}.metric span{font-size:.78rem;color:var(--muted)}button,input,select,textarea{font:inherit;color:var(--ink);border:1px solid #b9cec3;border-radius:10px;background:#fff}button{padding:9px 13px;font-weight:700;cursor:pointer}button.primary{background:var(--teal);color:white;border-color:var(--teal)}button:hover{border-color:var(--teal)}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #329c88;outline-offset:2px}input[type=text],input[type=date],input[type=password],select,textarea{display:block;width:100%;padding:9px 11px;margin-top:5px;min-width:0}textarea{resize:vertical;min-height:83px;overflow-wrap:anywhere}.fields{display:grid;grid-template-columns:1fr 1fr;gap:11px}.fields label{min-width:0}.field{display:block;margin-top:12px;font-size:.86rem;font-weight:650}.inline{font-weight:500}.wide{grid-column:1/-1}.entry{padding:13px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.entry:first-child{border-top:0}.entry-list{max-height:640px;overflow:auto;margin-top:13px}.entry .type{font-weight:750;color:var(--teal-dark);font-size:.76rem}.entry-details{white-space:pre-wrap;font-size:.88rem}.entry-select{display:flex;gap:9px;align-items:flex-start}.entry-select input{margin-top:5px;accent-color:var(--teal);width:19px;height:19px;flex:none}.actions.entry-actions button{font-size:.83rem;padding:5px 9px}.entry-priority{font-size:.72rem;background:#f9e9cf;color:#725122;padding:3px 7px;border-radius:30px}.status{font-size:.8rem;color:var(--teal)}.error{color:var(--warn);font-size:.85rem;min-height:1.35em}.notice{padding:11px;border-radius:11px;background:#eef6ef;color:var(--muted);border:1px solid var(--line);font-size:.83rem;margin-top:13px}.brief{min-height:270px;font: .88rem/1.55 ui-monospace,monospace;white-space:pre-wrap}.danger{color:var(--warn)}.compare-list{max-height:240px;overflow:auto;margin-top:8px}.comparison{padding:8px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}footer{font-size:.8rem;color:var(--muted);padding-bottom:34px;padding-top:16px}.hide-print{display:block}
+@media(max-width:760px){header,main,footer{padding-left:14px;padding-right:14px}.grid,.fields{grid-template-columns:1fr}.hero{padding-top:27px}.panel{padding:15px}.pill{max-width:43%;text-align:right}.metrics{gap:6px}.metric{padding:9px}.metric span{font-size:.7rem}button{min-height:44px}.entry-list,.compare-list{max-height:none}.visit-top .actions{width:100%}.visit-top .actions button{flex:1}}
+@media print{body{background:#fff;color:#000}header,.hero,.emergency,.metrics,.not-print,footer,#backupPanel,#historyPanel,#formPanel,#entryPanel,#visitPanel,#continuityPanel{display:none!important}main{max-width:none;padding:0}.grid{display:block}#sharePanel{border:0;padding:0}#sharePanel h2,#sharePanel .not-print{display:none!important}#briefPrint{display:block!important;font:11pt/1.45 sans-serif;white-space:pre-wrap;color:#000}#brief{display:none!important}}#briefPrint{display:none}
+</style></head>
+<body><header><span class="brand">✚ VISITLIPI</span><span class="pill">Private-first prototype · Offline</span></header>
+<main><section class="hero"><p class="eyebrow">Your appointment memory, in your control</p><h1>Don't forget what<br>you wanted to ask.</h1><p class="muted">Prepare before a doctor visit, record what the clinician tells you, and carry unfinished questions to the next appointment. डॉक्टर से मिलने से पहले अपने सवाल, दवाइयाँ और रिपोर्ट एक जगह लिखें।</p></section>
+<div class="emergency"><strong>Not for emergencies.</strong> If you believe you need emergency help in India, call 112 or seek emergency care. This notebook cannot assess urgency. <strong>Research prototype: use synthetic examples for now.</strong></div>
+<section class="panel section" id="visitPanel"><div class="row visit-top"><h2>1 · Your visits</h2><div class="actions"><button id="demo">Load synthetic demo</button><button id="clearAll" class="danger">Clear notebook</button></div></div>
+<p class="small muted">Nothing is automatically saved. Closing or refreshing this tab clears this session. Use an encrypted backup file if you need to continue later.</p>
+<div class="fields"><label class="field">Optional alias (not shared by default)<input id="alias" type="text" maxlength="100" placeholder="Nickname, or leave blank"></label><label class="field">Current visit<select id="visitSelect"><option value="">No visits yet</option></select></label><label class="field">New visit label<input id="visitLabel" type="text" maxlength="120" placeholder="e.g. Follow-up appointment"></label><label class="field">Visit date (optional)<input id="visitDate" type="date"></label></div>
+<div class="actions" style="margin-top:12px"><button id="addVisit" class="primary">Add visit</button><button id="deleteVisit" class="danger" disabled>Delete current visit</button></div><p class="error" id="visitError" role="alert"></p></section>
+<section class="metrics" aria-label="Notebook overview"><div class="metric"><strong id="visitCount">0</strong><span>Visit notes</span></div><div class="metric"><strong id="entryCount">0</strong><span>Current entries</span></div><div class="metric"><strong id="openCount">0</strong><span>Unfinished questions / actions</span></div></section>
+<div class="grid section"><section class="panel" id="formPanel"><h2>2 · Add or edit a note</h2><p class="small muted">Record what you know. Blank means not recorded, never an assumed answer.</p>
+<label class="field">Category<select id="kind"><option value="concern">Top concern / primary question</option><option value="symptom">Symptom notes</option><option value="medicine">Medicine / supplement</option><option value="allergy">Allergy or reaction</option><option value="report">Report note</option><option value="question">Question for clinician</option><option value="instruction">Clinician instruction / next step</option></select></label>
+<label class="field" id="titleLabel">Title / concern<input id="title" type="text" maxlength="180" placeholder="What do you want to remember?"></label>
+<label class="field"><span id="detailLabel">Note (as reported)</span><textarea id="detail" maxlength="2000" placeholder="Write what happened or what you want to ask."></textarea></label>
+<div id="writtenWrap" hidden><label class="field"><span id="writtenLabel">As written</span><textarea id="written" maxlength="600"></textarea></label></div>
+<div id="actualWrap" hidden><label class="field">Actually taking (as you report)<textarea id="actual" maxlength="600" placeholder="What you actually take, or unknown. Do not change a dose based on this notebook."></textarea></label></div>
+<div class="fields"><label class="field">Source<select id="source"><option value="patient">Patient/caregiver note</option><option value="prescription">Copied from prescription</option><option value="report">Copied from report</option><option value="clinician">Clinician instruction as recorded</option><option value="unknown">Not recorded</option></select></label><label class="field">Source / observation date<input id="entryDate" type="date"></label><label class="field">Status<select id="entryStatus"><option value="recorded">Recorded</option><option value="open">Open question</option><option value="answered">Answered (as recorded)</option><option value="planned">Planned action</option><option value="done">Done (as reported)</option><option value="not-recorded">Not recorded</option></select></label><label class="field inline"><input type="checkbox" id="priority"> My priority to discuss (not medical urgency)</label></div>
+<div class="actions" style="margin-top:15px"><button id="saveEntry" class="primary" disabled>Save note</button><button id="cancelEdit" disabled>Cancel edit</button></div><p class="error" id="entryError" role="alert"></p>
+</section><section class="panel" id="entryPanel"><div class="row"><h2>3 · Current visit notes</h2><span class="pill" id="selectedCount">0 chosen</span></div><p class="muted small">Select only notes you want to share. Keep meds and reports exactly as recorded. Priorities are yours, not a medical ranking.</p><div class="actions"><button id="selectAll" disabled>Select all for brief</button><button id="selectNone" disabled>Select none</button></div><div id="entries" class="entry-list"></div></section></div>
+<section class="panel section" id="historyPanel"><h2>4 · Continue from an earlier visit</h2><p class="muted small">Carry open questions and planned actions with their original source/date, then compare what was recorded. Missing medicine from a visit is not evidence it was stopped.</p>
+<div class="fields"><label class="field">Previous visit<select id="previous"><option value="">No other visits available</option></select></label><div class="field actions"><button id="compare" disabled>Compare recorded notes</button><button id="carry" disabled>Carry unfinished notes</button></div></div><p id="historyStatus" class="small muted" role="status"></p><div id="differences" class="compare-list"></div></section>
+<section class="panel section" id="continuityPanel"><div class="row"><h2>Open questions &amp; follow-up board</h2><span class="pill" id="threadCount">0 open</span></div><p class="small muted">See unresolved notes across visits, based on the most recently added record in each carried thread. This is a notebook view, not a medical reminder or urgency assessment.</p><div id="threads" class="compare-list"></div></section>
+<section class="panel section" id="sharePanel"><h2>5 · Doctor-visit brief</h2><div class="not-print"><p class="small muted">You decide what to share. This summary preserves entered wording, not medical advice. It may span more than one printed page; remove unneeded notes.</p>
+<div class="fields"><label class="field">Brief language<select id="language"><option value="en">English</option><option value="hi">हिन्दी (labels only; your notes are unchanged)</option></select></label><label class="field inline"><input id="includeAlias" type="checkbox"> Include optional alias</label></div>
+<label class="field" for="brief">Preview before sharing</label><textarea id="brief" class="brief" readonly spellcheck="false"></textarea><label class="field inline"><input id="reviewed" type="checkbox"> I reviewed the selected information and want to export it.</label><div class="actions" style="margin-top:12px"><button id="copyBrief" disabled>Copy brief</button><button id="downloadBrief" disabled>Download .txt</button><button id="printBrief" disabled>Print / save PDF</button></div><p class="error" id="shareError" role="alert"></p></div><pre id="briefPrint"></pre></section>
+<section class="panel section" id="backupPanel"><h2>6 · Encrypted backup</h2><p class="muted small">No browser storage or automatic sync. Save an encrypted file locally; unlock only with your passphrase. Losing it means no recovery. This does not secure an open, unlocked browser or files you export as plaintext.</p><div class="fields"><label class="field">Backup passphrase (12+ characters)<input id="pass" type="password" maxlength="256" autocomplete="new-password"></label><label class="field">Confirm passphrase (for new backup)<input id="confirmPass" type="password" maxlength="256" autocomplete="new-password"></label></div>
+<div class="actions" style="margin-top:12px"><button id="backup" class="primary">Save encrypted file</button><button id="restore">Open encrypted backup</button><input id="backupFile" type="file" accept=".json,application/json" hidden></div><p class="error" id="backupStatus" role="status"></p><div class="notice">Opening a backup replaces this session only after successful decryption and your confirmation. No account or recovery server exists. Deleting this notebook does not delete files already downloaded.</div></section>
+</main><footer>VisitLipi · Independent open-source research prototype by Akash Das · Not intended for medical decisions or use as a clinical record system. No diagnosis, triage, treatment advice, medication changes, lab interpretation or automatic sharing. Consult a qualified clinician. No analytics, AI calls, or network storage.</footer>
+<script type="module">
+const VERSION=1,MAX_BYTES=1048576;
+const KINDS=["concern","symptom","medicine","allergy","report","question","instruction"];
+const SOURCES=["patient","prescription","report","clinician","unknown"];
+const STATUSES=["recorded","open","answered","planned","done","not-recorded"];
+const LABELS={concern:"Priorities",symptom:"Symptoms",medicine:"Medicines",allergy:"Allergies / reactions",report:"Report notes",question:"Questions",instruction:"Clinician instructions / next steps"};
+const HINDI={concern:"प्राथमिकताएँ",symptom:"लक्षण",medicine:"दवाइयाँ",allergy:"एलर्जी / प्रतिक्रिया",report:"रिपोर्ट नोट्स",question:"सवाल",instruction:"डॉक्टर के निर्देश / अगले काम"};
+const SRC={patient:"patient/caregiver reported",prescription:"copied from prescription",report:"copied from report",clinician:"clinician instruction as recorded",unknown:"source not recorded"};
+const HI_SRC={patient:"मरीज़ / देखभालकर्ता का नोट",prescription:"प्रिस्क्रिप्शन से दर्ज",report:"रिपोर्ट से दर्ज",clinician:"डॉक्टर के निर्देश जैसा दर्ज",unknown:"स्रोत दर्ज नहीं"};
+const isObj=x=>!!x&&typeof x==="object"&&!Array.isArray(x);
+function fields(x,allowed){if(!isObj(x)||Object.keys(x).some(k=>!allowed.includes(k)))throw Error("Invalid notebook data or unsupported field.");}
+function str(x,max,required=false){if(typeof x!=="string"||x.length>max||required&&!x.trim()||/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(x))throw Error("Invalid or overlong text field.");return x;}
+function date(x){str(x,10);if(x==="")return x;if(!/^\d{4}-\d{2}-\d{2}$/.test(x))throw Error("Use a valid calendar date.");const d=new Date(x+"T00:00:00Z");if(!Number.isFinite(+d)||d.toISOString().slice(0,10)!==x)throw Error("Use a valid calendar date.");return x;}
+function idValue(x){if(typeof x!=="string"||!/^v?[a-zA-Z0-9_-]{1,80}$/.test(x))throw Error("Invalid record ID.");return x;}
+function choice(x,arr){if(!arr.includes(x))throw Error("Invalid selection.");return x;}
+function copy(x){return JSON.parse(JSON.stringify(x));}
+function newId(){return globalThis.crypto?.randomUUID?.()??"v"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2);}
+function emptyNotebook(){return {version:VERSION,alias:"",visits:[]};}
+function validateNotebook(raw){
+ fields(raw,["version","alias","visits"]);if(raw.version!==VERSION||!Array.isArray(raw.visits)||raw.visits.length>40)throw Error("Unsupported notebook or too many visits (max 40).");
+ const ids=new Set();let entries=0;
+ const n={version:VERSION,alias:str(raw.alias,100),visits:[]};
+ for(const v of raw.visits){
+  fields(v,["id","date","label","entries"]);if(!Array.isArray(v.entries)||v.entries.length>200)throw Error("Too many entries in one visit.");
+  const vi={id:idValue(v.id),date:date(v.date),label:str(v.label,120,true),entries:[]};
+  if(ids.has(vi.id))throw Error("Duplicate record ID.");ids.add(vi.id);
+  for(const e of v.entries){
+   if(++entries>1000)throw Error("Notebook has too many entries (max 1,000).");
+   fields(e,["id","kind","title","detail","written","actual","source","date","status","priority","origin"]);
+   const entry={id:idValue(e.id),kind:choice(e.kind,KINDS),title:str(e.title,180,true),detail:str(e.detail,2000),written:str(e.written,600),actual:str(e.actual,600),source:choice(e.source,SOURCES),date:date(e.date),status:choice(e.status,STATUSES),priority:e.priority,origin:e.origin===null?null:idValue(e.origin)};
+   if(typeof e.priority!=="boolean")throw Error("Invalid priority flag.");
+   if(ids.has(entry.id))throw Error("Duplicate record ID.");ids.add(entry.id);
+   vi.entries.push(entry);
+  }
+  n.visits.push(vi);
+ }
+ if(new TextEncoder().encode(JSON.stringify(n)).length>MAX_BYTES)throw Error("Notebook exceeds 1 MiB.");
+ return n;
+}
+function parseNotebook(text){if(typeof text!=="string"||new TextEncoder().encode(text).length>MAX_BYTES)throw Error("Invalid or oversized notebook.");let x;try{x=JSON.parse(text);}catch{throw Error("Invalid notebook JSON.");}return validateNotebook(x);}
+function addVisit(raw,{id=newId(),date:d="",label}){
+ const n=validateNotebook(raw);n.visits.push({id,date:d,label,entries:[]});return validateNotebook(n);
+}
+function setAlias(raw,alias){const n=validateNotebook(raw);n.alias=alias;return validateNotebook(n);}
+function visit(n,id){const v=n.visits.find(x=>x.id===id);if(!v)throw Error("Select a visit.");return v;}
+function saveEntry(raw,visitId,input){
+ const n=validateNotebook(raw),v=visit(n,visitId);const existing=input.id?v.entries.find(x=>x.id===input.id):null;
+ if(input.id&&!existing)throw Error("Entry not found in this visit.");
+ const e={id:existing?.id??newId(),kind:input.kind,title:input.title,detail:input.detail??"",written:input.written??"",actual:input.actual??"",source:input.source??"unknown",date:input.date??"",status:input.status??"not-recorded",priority:input.priority??false,origin:existing?.origin??null};
+ if(existing)v.entries[v.entries.indexOf(existing)]=e;else v.entries.push(e);
+ return validateNotebook(n);
+}
+function removeEntry(raw,visitId,entryId){const n=validateNotebook(raw),v=visit(n,visitId);if(!v.entries.some(e=>e.id===entryId))throw Error("Entry not found.");v.entries=v.entries.filter(e=>e.id!==entryId);return validateNotebook(n);}
+function deleteVisit(raw,visitId){const n=validateNotebook(raw);visit(n,visitId);n.visits=n.visits.filter(v=>v.id!==visitId);return validateNotebook(n);}
+function carryOpen(raw,fromId,toId){
+ const n=validateNotebook(raw);if(fromId===toId)throw Error("Choose different visits.");const from=visit(n,fromId),to=visit(n,toId);
+ for(const e of from.entries){
+   if(!["question","instruction"].includes(e.kind)||!["open","planned"].includes(e.status))continue;
+   const origin=e.origin??e.id;
+   if(to.entries.some(x=>x.origin===origin||x.id===origin))continue;
+   to.entries.push({...copy(e),id:newId(),origin});
+ }
+ return validateNotebook(n);
+}
+function compareVisits(raw,fromId,toId){
+ const n=validateNotebook(raw);if(fromId===toId)throw Error("Choose different visits.");
+ const from=visit(n,fromId),to=visit(n,toId),key=e=>e.kind+"\0"+e.title;
+ const group=v=>{const m=new Map;for(const e of v.entries){const k=key(e),arr=m.get(k)??[];arr.push(e);m.set(k,arr);}return m;};
+ const A=group(from),B=group(to),out=[];
+ for(const k of new Set([...A.keys(),...B.keys()])){
+  const a=A.get(k)??[],b=B.get(k)??[],entry=a[0]??b[0];
+  const same=a.length===1&&b.length===1&&["detail","written","actual","source","date","status","priority"].every(f=>a[0][f]===b[0][f]);
+  const change=a.length>1||b.length>1?"ambiguous":!a.length?"only-current":!b.length?"only-previous":same?"unchanged":"different";
+  const display=e=>({detail:e.detail,written:e.written,actual:e.actual,source:e.source,date:e.date,status:e.status,priority:e.priority});
+  out.push({kind:entry.kind,title:entry.title,change,previous:a.length===1?display(a[0]):null,current:b.length===1?display(b[0]):null});
+ }
+ return out;
+}
+// Cross-visit continuity board: latest entry in notebook entry order, not clinical chronology.
+function outstandingThreads(raw){
+ const n=validateNotebook(raw),threads=new Map();
+ for(const v of n.visits)for(const e of v.entries){
+  if(!["question","instruction"].includes(e.kind))continue;
+  const origin=e.origin??e.id;
+  threads.set(origin,{visitId:v.id,visitDate:v.date,visitLabel:v.label,entryId:e.id,title:e.title,kind:e.kind,source:e.source,sourceDate:e.date,status:e.status,origin});
+ }
+ return [...threads.values()].filter(x=>["open","planned"].includes(x.status)).reverse();
+}
+const header=(lang,english,hindi)=>lang==="hi"?hindi:english;
+function buildBrief(raw,visitId,ids,includeAlias=false,lang="en"){
+ const n=validateNotebook(raw),v=visit(n,visitId);choice(lang,["en","hi"]);if(!Array.isArray(ids)||ids.some(id=>!v.entries.some(e=>e.id===id)))throw Error("Selection is not part of this visit.");
+ const selected=new Set(ids),h=(en,hi)=>header(lang,en,hi),unknown=h("Not recorded","दर्ज नहीं");
+ const sorted=v.entries.filter(e=>selected.has(e.id)).sort((a,b)=>Number(b.priority)-Number(a.priority)||KINDS.indexOf(a.kind)-KINDS.indexOf(b.kind));
+ const result=[h("PATIENT VISIT BRIEF","मरीज़ की डॉक्टर-विज़िट सूची"),h("Patient-reported / copied details; clinician verification needed.","मरीज़ द्वारा दर्ज / कॉपी की गई जानकारी; डॉक्टर से पुष्टि ज़रूरी।"),h("Visit date: ","विज़िट तारीख: ")+(v.date||unknown),h("Visit: ","विज़िट: ")+v.label];
+ if(includeAlias&&n.alias)result.push(h("Name/alias: ","नाम / उपनाम: ")+n.alias);
+ if(!sorted.length)result.push("",h("No entries selected.","कोई जानकारी चुनी नहीं गई है।"));
+ const priorities=v.entries.filter(e=>selected.has(e.id)&&e.priority);
+ if(priorities.length){result.push("",h("MY DISCUSSION PRIORITIES (recorded order)","मेरी चर्चा की प्राथमिकताएँ (दर्ज क्रम)"));for(const [i,e] of priorities.slice(0,3).entries())result.push((i+1)+". "+e.title);if(priorities.length>3)result.push(h("More patient priorities are included below.","अन्य प्राथमिकताएँ नीचे शामिल हैं।"));}
+
+ for(const kind of KINDS){
+   const group=sorted.filter(e=>e.kind===kind);if(!group.length)continue;
+   result.push("",(lang==="hi"?HINDI:LABELS)[kind].toUpperCase());
+   for(const e of group){
+    result.push("- "+(e.priority?h("[Patient priority] ","[मरीज़ की प्राथमिकता] "):"")+e.title);
+    if(e.detail)result.push("  "+h("Note: ","नोट: ")+e.detail);
+    if(kind==="medicine"||kind==="report"){
+     result.push("  "+h(kind==="medicine"?"Prescription as written: ":"Result / units / range as written: ",kind==="medicine"?"प्रिस्क्रिप्शन जैसा लिखा है: ":"रिपोर्ट का मान / यूनिट / रेंज जैसा लिखा है: ")+(e.written||unknown));
+     if(kind==="medicine")result.push("  "+h("Actually taking, as reported: ","वास्तव में ले रहे हैं, जैसा बताया: ")+(e.actual||unknown));
+    }
+    result.push("  "+h("Source: ","स्रोत: ")+(lang==="hi"?HI_SRC:SRC)[e.source]+" · "+h("Date: ","तारीख: ")+(e.date||unknown)+" · "+h("Status: ","स्थिति: ")+e.status+(e.origin?h(" · Carried from earlier note"," · पिछले नोट से लिया गया"):""));
+   }
+ }
+ result.push("",h("This is a personal note, not a diagnosis, treatment plan or verified medical record. Confirm details with your clinician.","यह निजी नोट है, निदान, इलाज की योजना या सत्यापित मेडिकल रिकॉर्ड नहीं। डॉक्टर से पुष्टि करें।"));
+ return result.join("\n");
+}
+const kindLabel=(kind,lang="en")=>(lang==="hi"?HINDI:LABELS)[kind];
+const sourceLabel=(source,lang="en")=>(lang==="hi"?HI_SRC:SRC)[source];
+
+// Encrypted export files only. No password or plaintext is persisted by this module.
+const BACKUP_FORMAT="visit-notebook-encrypted-v1",ITERATIONS=600000;
+const MAX_BACKUP=2*1024*1024;
+const enc=new TextEncoder(),dec=new TextDecoder("utf-8",{fatal:true});
+function requireCrypto(){const c=globalThis.crypto;if(!c?.subtle||!c.getRandomValues)throw Error("Encrypted backup requires a browser with Web Crypto support.");return c;}
+function passOK(p){if(typeof p!=="string"||p.length<12||p.length>256)throw Error("Use a backup passphrase of 12–256 characters. Keep it safe; there is no recovery.");}
+function b64(bytes){let s="";for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(s);}
+function unb64(s){if(typeof s!=="string"||s.length>MAX_BACKUP||!/^[A-Za-z0-9+/]*={0,2}$/.test(s)||s.length%4)throw Error("Invalid encrypted backup.");let b;try{b=atob(s);}catch{throw Error("Invalid encrypted backup.");}const bytes=Uint8Array.from(b,c=>c.charCodeAt(0));if(b64(bytes)!==s)throw Error("Invalid encrypted backup.");return bytes;}
+async function derive(c,p,salt){const base=await c.subtle.importKey("raw",enc.encode(p),"PBKDF2",false,["deriveKey"]);return c.subtle.deriveKey({name:"PBKDF2",salt,iterations:ITERATIONS,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);}
+async function encryptBackup(n,passphrase){
+ passOK(passphrase);const c=requireCrypto(),plain=enc.encode(JSON.stringify(validateNotebook(n))),salt=c.getRandomValues(new Uint8Array(16)),iv=c.getRandomValues(new Uint8Array(12)),key=await derive(c,passphrase,salt);
+ const cipher=new Uint8Array(await c.subtle.encrypt({name:"AES-GCM",iv,additionalData:enc.encode(BACKUP_FORMAT)},key,plain));
+ return JSON.stringify({format:BACKUP_FORMAT,kdf:"PBKDF2-SHA256",iterations:ITERATIONS,cipher:"AES-256-GCM",salt:b64(salt),iv:b64(iv),data:b64(cipher)});
+}
+async function decryptBackup(text,passphrase){
+ passOK(passphrase);const c=requireCrypto();if(typeof text!=="string"||enc.encode(text).length>MAX_BACKUP)throw Error("Invalid or oversized encrypted backup.");
+ let x;try{x=JSON.parse(text);}catch{throw Error("Invalid encrypted backup.");}
+ if(!x||typeof x!=="object"||Array.isArray(x)||Object.keys(x).sort().join(",")!=="cipher,data,format,iterations,iv,kdf,salt"||x.format!==BACKUP_FORMAT||x.kdf!=="PBKDF2-SHA256"||x.iterations!==ITERATIONS||x.cipher!=="AES-256-GCM")throw Error("Unsupported encrypted backup format.");
+ const salt=unb64(x.salt),iv=unb64(x.iv),cipher=unb64(x.data);if(salt.length!==16||iv.length!==12||cipher.length<16||cipher.length>MAX_BYTES+16)throw Error("Invalid encrypted backup.");
+ try{const key=await derive(c,passphrase,salt),plain=await c.subtle.decrypt({name:"AES-GCM",iv,additionalData:enc.encode(BACKUP_FORMAT)},key,cipher);return parseNotebook(dec.decode(plain));}catch{throw Error("Could not unlock backup. Check passphrase and file integrity.");}
+}
+
+// Synthetic text only, no actual patient.
+const DEMO={version:1,alias:"Demo patient",visits:[
+{id:"v_demo1",date:"2026-12-15",label:"Synthetic first visit",entries:[
+{id:"e_demo1",kind:"concern",title:"Discuss recurring discomfort",detail:"Example concern entered by patient; timing not recorded.",written:"",actual:"",source:"patient",date:"2026-12-14",status:"recorded",priority:true,origin:null},
+{id:"e_demo2",kind:"medicine",title:"Example Medicine A (fictional)",detail:"Bring original package to confirm.",written:"Label text not recorded",actual:"Not recorded",source:"prescription",date:"2026-12-15",status:"not-recorded",priority:false,origin:null},
+{id:"e_demo3",kind:"question",title:"What information should I bring at my next visit?",detail:"Answer not recorded.",written:"",actual:"",source:"patient",date:"2026-12-15",status:"open",priority:true,origin:null},
+{id:"e_demo4",kind:"instruction",title:"Bring original report",detail:"Synthetic recorded instruction for workflow demonstration.",written:"",actual:"",source:"clinician",date:"2026-12-15",status:"planned",priority:false,origin:null}
+]},
+{id:"v_demo2",date:"2027-01-08",label:"Synthetic follow-up visit",entries:[
+{id:"e_demo5",kind:"concern",title:"Discuss recurring discomfort",detail:"Example change entered by patient. Discuss the difference at follow-up.",written:"",actual:"",source:"patient",date:"2027-01-01",status:"recorded",priority:true,origin:null},
+{id:"e_demo6",kind:"report",title:"Example laboratory report (fictional)",detail:"Bring original report. No interpretation provided.",written:"DEMO: example value and units not recorded",actual:"",source:"report",date:"2026-12-20",status:"recorded",priority:false,origin:null},
+{id:"e_demo7",kind:"medicine",title:"Example Medicine A (fictional)",detail:"Ask clinician to verify prescription.",written:"Not recorded",actual:"Not recorded",source:"unknown",date:"",status:"not-recorded",priority:false,origin:null}
+]}]};
+
+const $=id=>document.getElementById(id);
+let notebook=emptyNotebook(),currentId="",editing="",selected=new Set(),revision=0,busy=false;
+const el=(tag,txt,cls)=>{const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;return e};
+const current=()=>notebook.visits.find(v=>v.id===currentId);
+function confirmAction(s){return window.confirm(s);}
+function message(id,s){$(id).textContent=s;}
+function selectOptions(node,list,placeholder,chosen){node.replaceChildren();let p=el("option",placeholder);p.value="";node.append(p);for(const v of list){let o=el("option",(v.date||"Date not recorded")+" · "+v.label);o.value=v.id;node.append(o);}node.value=list.some(v=>v.id===chosen)?chosen:"";}
+function replace(n,id){notebook=n;revision++;currentId=n.visits.some(v=>v.id===id)?id:n.visits[0]?.id??"";selected.clear();formReset();draw();}
+function kindUI(){const kind=$("kind").value;$("writtenWrap").hidden=!["medicine","report"].includes(kind);$("actualWrap").hidden=kind!=="medicine";$("writtenLabel").textContent=kind==="medicine"?"Prescription / package wording, including dose and schedule (copy exactly)":"Report result, unit and reference range (copy exactly; no interpretation)";$("detailLabel").textContent=kind==="symptom"?"Onset, frequency, duration, effect and changes as you report":kind==="question"?"Answer or context as recorded":kind==="instruction"?"Instructions as recorded (not app advice)":kind==="allergy"?"Reaction / allergy details or explicitly unknown":"Note (as reported)";}
+function formReset(){editing="";$("kind").value="concern";for(const id of ["title","detail","written","actual","entryDate"])$(id).value="";$("source").value="patient";$("entryStatus").value="recorded";$("priority").checked=false;$("saveEntry").textContent="Save note";$("cancelEdit").disabled=true;message("entryError","");kindUI();}
+function invalidateBrief(){ $("reviewed").checked=false;message("shareError",""); }
+function drawBrief(invalidate=true){
+ if(invalidate)invalidateBrief();
+ if(current()){$("brief").value=buildBrief(notebook,currentId,[...selected],$("includeAlias").checked,$("language").value);$("briefPrint").textContent=$("brief").value;}else{$("brief").value="";$("briefPrint").textContent="";}
+ const ready=!!current()&&selected.size>0&&$("reviewed").checked;
+ for(const id of ["copyBrief","downloadBrief","printBrief"])$(id).disabled=!ready;
+}
+function drawEntries(){const entries=current()?.entries??[];$("entries").replaceChildren();$("selectedCount").textContent=selected.size+" chosen";$("selectAll").disabled=$("selectNone").disabled=!entries.length;
+ if(!entries.length){$("entries").append(el("p",current()?"No notes yet. Add your first concern or question.":"Add or select a visit to begin.","muted small"));return;}
+ for(const e of entries){const article=el("article","","entry"),line=el("div","","entry-select");const check=document.createElement("input");check.type="checkbox";check.checked=selected.has(e.id);check.id="select-"+e.id;const label=el("label","");label.htmlFor=check.id;label.append(el("span",kindLabel(e.kind),"type"),el("h3",e.title));if(e.priority)label.append(el("span","Patient priority","entry-priority"));
+ line.append(check,label);article.append(line);
+ if(e.detail)article.append(el("p",e.detail,"entry-details"));
+ if(["medicine","report"].includes(e.kind))article.append(el("p",(e.kind==="medicine"?"As written: ":"Report text: ")+(e.written||"Not recorded"),"entry-details"));
+ if(e.kind==="medicine")article.append(el("p","Actually taking: "+(e.actual||"Not recorded"),"entry-details"));
+ article.append(el("p",sourceLabel(e.source)+" · "+(e.date||"Date not recorded")+" · "+e.status+(e.origin?" · Carried from earlier note":""),"small muted"));
+ const actions=el("div","","actions entry-actions");const edit=el("button","Edit"),remove=el("button","Remove","danger");edit.onclick=()=>editEntry(e);remove.onclick=()=>{if(!confirmAction("Remove this note from the current visit?"))return;notebook=removeEntry(notebook,currentId,e.id);revision++;selected.delete(e.id);if(editing===e.id)formReset();draw();};actions.append(edit,remove);article.append(actions);$("entries").append(article);
+ check.addEventListener("change",()=>{if(check.checked)selected.add(e.id);else selected.delete(e.id);$("selectedCount").textContent=selected.size+" chosen";drawBrief();});
+ }
+}
+function editEntry(e){editing=e.id;$("kind").value=e.kind;for(const id of ["title","detail","written","actual"])$(id).value=e[id];$("source").value=e.source;$("entryDate").value=e.date;$("entryStatus").value=e.status;$("priority").checked=e.priority;$("saveEntry").textContent="Update note";$("cancelEdit").disabled=false;kindUI();$("title").focus();}
+function drawThreads(){const list=outstandingThreads(notebook);$("threadCount").textContent=list.length+" open";$("threads").replaceChildren();if(!list.length){$("threads").append(el("p","No recorded open question or planned action threads.","muted small"));return;}for(const row of list){const box=el("div","","comparison"),header=el("div","","row");header.append(el("h3",row.title),el("span",row.status,"pill"));box.append(header,el("p",kindLabel(row.kind)+" · "+row.visitLabel+" · "+(row.visitDate||"Visit date not recorded"),"small muted"),el("p",sourceLabel(row.source)+" · "+(row.sourceDate||"Source date not recorded"),"small muted"));const jump=el("button","Open note");jump.onclick=()=>{currentId=row.visitId;selected.clear();formReset();draw();const entry=current()?.entries.find(e=>e.id===row.entryId);if(entry)editEntry(entry);};box.append(jump);$("threads").append(box);}}
+function draw(){const v=current(),entries=v?.entries??[],before=$("previous").value;$("alias").value=notebook.alias;selectOptions($("visitSelect"),notebook.visits,"Choose a visit",currentId);
+ $("visitCount").textContent=notebook.visits.length;$("entryCount").textContent=entries.length;$("openCount").textContent=entries.filter(e=>["question","instruction"].includes(e.kind)&&["open","planned"].includes(e.status)).length;
+ $("saveEntry").disabled=$("deleteVisit").disabled=!v;selectOptions($("previous"),notebook.visits.filter(x=>x.id!==currentId),"Choose a previous visit",before);historyButtons();$("differences").replaceChildren();message("historyStatus","Choose an earlier visit to compare or carry open notes.");drawEntries();drawBrief();drawThreads();}
+function historyButtons(){const ok=!!current()&&!!$("previous").value;$("compare").disabled=$("carry").disabled=!ok;}
+$("alias").addEventListener("input",()=>{try{notebook=setAlias(notebook,$("alias").value);revision++;drawBrief();}catch(e){message("visitError",e.message);}});
+$("visitSelect").addEventListener("change",()=>{currentId=$("visitSelect").value;selected.clear();formReset();draw();});
+$("addVisit").onclick=()=>{message("visitError","");try{let id=newId();notebook=addVisit(notebook,{id,label:$("visitLabel").value,date:$("visitDate").value});revision++;currentId=id;selected.clear();$("visitLabel").value=$("visitDate").value="";formReset();draw();}catch(e){message("visitError",e.message);}};
+$("deleteVisit").onclick=()=>{if(current()&&confirmAction("Delete this visit and its notes from the session? Previously downloaded files remain.")){replace(deleteVisit(notebook,currentId),"");}};
+$("demo").onclick=()=>{if(notebook.visits.length&&!confirmAction("Replace this session with synthetic demo data? Save a backup first if needed."))return;replace(validateNotebook(DEMO),"v_demo2");};
+$("clearAll").onclick=()=>{if(confirmAction("Clear all notebook data in this tab? Previously downloaded backups and shared files will remain.")){replace(emptyNotebook(),"");$("pass").value=$("confirmPass").value="";message("backupStatus","Notebook session cleared.");}};
+$("kind").addEventListener("change",()=>{if(!["medicine","report"].includes($("kind").value))$("written").value="";if($("kind").value!=="medicine")$("actual").value="";kindUI();});
+$("cancelEdit").onclick=formReset;
+$("saveEntry").onclick=()=>{message("entryError","");try{notebook=saveEntry(notebook,currentId,{...editing?{id:editing}:{},kind:$("kind").value,title:$("title").value,detail:$("detail").value,written:$("written").value,actual:$("actual").value,source:$("source").value,date:$("entryDate").value,status:$("entryStatus").value,priority:$("priority").checked});revision++;formReset();draw();}catch(e){message("entryError",e.message);}};
+$("selectAll").onclick=()=>{selected=new Set((current()?.entries??[]).map(e=>e.id));drawEntries();drawBrief();};$("selectNone").onclick=()=>{selected.clear();drawEntries();drawBrief();};
+$("previous").addEventListener("change",()=>{historyButtons();$("differences").replaceChildren();message("historyStatus","");});
+$("compare").onclick=()=>{try{let diff=compareVisits(notebook,$("previous").value,currentId);$("differences").replaceChildren();for(const d of diff.filter(d=>d.change!=="unchanged")){const row=el("div","","comparison");row.append(el("h3",kindLabel(d.kind)+" · "+d.title),el("p",({ambiguous:"Multiple matching titles; review manually","only-current":"Only recorded in this visit","only-previous":"Only recorded in previous visit",different:"Recorded fields differ"})[d.change],"small muted"));if(d.change==="different"){const detail=document.createElement("details");detail.append(el("summary","View recorded fields side by side"));for(const k of ["detail","written","actual","source","date","status","priority"]){if(d.previous[k]===d.current[k])continue;const label={detail:"Note",written:"As written",actual:"Actually taking",source:"Source",date:"Source date",status:"Record status",priority:"Patient priority"}[k];detail.append(el("p",label+" — previous: "+(String(d.previous[k])||"Not recorded")+" | current: "+(String(d.current[k])||"Not recorded"),"entry-details"));}row.append(detail);} $("differences").append(row);}message("historyStatus","Compared recorded notes only: "+diff.filter(d=>d.change!=="unchanged").length+" difference(s), "+diff.filter(d=>d.change==="unchanged").length+" unchanged. No medical interpretation.");}catch(e){message("historyStatus",e.message);}};
+$("carry").onclick=()=>{try{let old=current().entries.length;notebook=carryOpen(notebook,$("previous").value,currentId);revision++;let count=current().entries.length-old;draw();message("historyStatus",count+" unfinished note(s) carried forward without changing original source/date.");}catch(e){message("historyStatus",e.message);}};
+$("language").addEventListener("change",()=>drawBrief());$("includeAlias").addEventListener("change",()=>drawBrief());$("reviewed").addEventListener("change",()=>drawBrief(false));
+function download(name,content,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);}
+$("copyBrief").onclick=async()=>{if($("copyBrief").disabled)return;try{await navigator.clipboard.writeText($("brief").value);message("shareError","Brief copied. Clipboard may retain this sensitive information.");}catch{message("shareError","Clipboard unavailable. Use Download .txt.");}};
+$("downloadBrief").onclick=()=>{if(!$("downloadBrief").disabled)download("visit-brief.txt",$("brief").value,"text/plain;charset=utf-8");};
+$("printBrief").onclick=()=>{if(!$("printBrief").disabled)window.print();};
+function busyState(v){busy=v;$("backup").disabled=$("restore").disabled=v;}
+$("backup").onclick=async()=>{if(busy)return;message("backupStatus","");const p=$("pass").value,c=$("confirmPass").value;$("pass").value=$("confirmPass").value="";if(p!==c){message("backupStatus","Passphrases do not match.");return;}busyState(true);message("backupStatus","Encrypting this notebook snapshot…");try{const result=await encryptBackup(notebook,p);download("visitlipi.encrypted.json",result,"application/json");message("backupStatus","Encrypted backup prepared for download. Keep the passphrase safe.");}catch(e){message("backupStatus",e.message);}finally{busyState(false);}};
+$("restore").onclick=()=>{if(!busy)$("backupFile").click();};
+$("backupFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f||busy)return;let pass=$("pass").value;$("pass").value=$("confirmPass").value="";const ticket=revision;busyState(true);message("backupStatus","Unlocking backup…");try{if(f.size>2*1024*1024)throw Error("Backup file too large.");const n=await decryptBackup(await f.text(),pass);pass="";if(ticket!==revision){message("backupStatus","Notebook changed during import. Nothing was replaced. Retry if desired.");return;}if(!confirmAction("Replace the current session with the authenticated backup? Save first if needed.")){message("backupStatus","Import cancelled. Session unchanged.");return;}replace(n,"");message("backupStatus","Backup unlocked and loaded in memory. No persistent browser storage.");}catch(err){message("backupStatus",err.message);}finally{pass="";busyState(false);}};
+formReset();draw();
+</script></body></html>
